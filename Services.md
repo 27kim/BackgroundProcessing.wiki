@@ -31,7 +31,7 @@ Runs on a background thread, unlike base Service class
 Destoryed when task is complete    
 
 ```
-//service 시작
+//intent service 시작
         fun startActionDownload(context: Context, param: String) {
             val intent = Intent(context, DownloadIntentService::class.java).apply {
                 action = ACTION_DOWNLOAD
@@ -40,7 +40,7 @@ Destoryed when task is complete
             context.startService(intent)
         }
 
-//service 처리
+//intent service 처리
     override fun onHandleIntent(intent: Intent?) {
 
         when (intent?.action) {
