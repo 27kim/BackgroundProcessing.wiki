@@ -29,3 +29,55 @@ Started with an Android Intent
 Responds via onHandleIntetn() method    
 Runs on a background thread, unlike base Service class    
 Destoryed when task is complete    
+
+```
+//service 시작
+        fun startActionDownload(context: Context, param: String) {
+            val intent = Intent(context, DownloadIntentService::class.java).apply {
+                action = ACTION_DOWNLOAD
+                putExtra(EXTRA_URL, param)
+            }
+            context.startService(intent)
+        }
+
+//service 처리
+    override fun onHandleIntent(intent: Intent?) {
+
+        when (intent?.action) {
+            ACTION_DOWNLOAD -> {
+                handleActionDownload(intent.getStringExtra(EXTRA_URL))
+            }
+        }
+    }
+
+//broadcast send
+    private fun broadcastDownloadComplete(param: String) {
+        val intent = Intent(DOWNLOAD_COMPLETE)
+        intent.putExtra(DOWNLOAD_COMPLETE_KEY, param)
+        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
+    }
+
+//broadcast receive
+    private val receiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val param = intent?.getStringExtra(DownloadIntentService.DOWNLOAD_COMPLETE_KEY)
+            Log.i("SongFragment", "Received broadcast for $param")
+            if (SongUtils.songFile().exists()) {
+                playButton.isEnabled = true
+            }
+        }
+    }
+
+//broadcast 등록,해지
+    override fun onStart() {
+        super.onStart()
+        LocalBroadcastManager.getInstance(RWDC2018Application.getAppContext())
+                .registerReceiver(receiver, IntentFilter(DownloadIntentService.DOWNLOAD_COMPLETE))
+    }
+
+    override fun onStop() {
+        super.onStop()
+        LocalBroadcastManager.getInstance(RWDC2018Application.getAppContext())
+                .unregisterReceiver(receiver)
+    }
+```
