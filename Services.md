@@ -2,11 +2,11 @@
 Services have lifecycle methods like onCreate() and onDestroy()    
 Services have no UI, so are not susceptivle to configuration changes like device rotation    
 
-  * Types of services
+  * Types of services    
 AsyncTask is meant to be used for short tasks, but services are meant for longer services    
 
   * Foreground, Background -> Started Services 
-Bound
+   * Bound
 
   * Foreground service
 Used when the service running must be made know to the user, (in a notification)    
