@@ -5,8 +5,8 @@ Services have no UI, so are not susceptivle to configuration changes like device
   * Types of services    
 AsyncTask is meant to be used for short tasks, but services are meant for longer services    
 
- ** Foreground, Background -> Started Services 
- ** Bound
+  ** Foreground, Background -> Started Services   
+  ** Bound
 
   * Foreground service
 Used when the service running must be made know to the user, (in a notification)    
@@ -81,3 +81,9 @@ Destoryed when task is complete
                 .unregisterReceiver(receiver)
     }
 ```
+
+
+  * Foreground Service    
+Runs in foreground even if all app Activities are in background    
+OS is unlikely to kill to regain device resources    
+Defaults to running on main thread    
