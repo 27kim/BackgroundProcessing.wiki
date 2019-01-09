@@ -87,3 +87,6 @@ Destoryed when task is complete
 Runs in foreground even if all app Activities are in background    
 OS is unlikely to kill to regain device resources    
 Defaults to running on main thread    
+
+  * Notifications    
+Apps targeting API level 26 or later must show a notification when running a foreground service
